@@ -1,9 +1,6 @@
-## 2.0.1
-
-- Ported to 26.4
-
 ## 2.0.0
 
+- Ported to 26.4
 - Reworked most of the internal mod setup
 - Improved terrain check accuracy and performance
 - Improved terrain generation around the structures
