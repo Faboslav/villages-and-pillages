@@ -36,7 +36,11 @@ public class TreeFeatureMixin
 	) {
 		if (
 			(worldGenLevel.getBlockState(origin.below()).is(Blocks.MOSS_BLOCK) || random.nextFloat() > 0.5F)
-			&& worldGenLevel.getLevel().structureManager().getStructureWithPieceAt(origin, VillagesAndPillagesTags.VILLAGE_WITCH).isValid()
+			//? if >= 26.4 {
+			&& worldGenLevel.getLevel().structureManager().getStructureWithPieceAt(origin, VillagesAndPillagesTags.VILLAGE_WITCH) != null
+			//?} else {
+			/*&& worldGenLevel.getLevel().structureManager().getStructureWithPieceAt(origin, VillagesAndPillagesTags.VILLAGE_WITCH).isValid()
+			*///?}
 		) {
 			cir.setReturnValue(false);
 		}

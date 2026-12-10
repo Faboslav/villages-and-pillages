@@ -164,18 +164,6 @@ repositories {
 		}
 	}
 
-	exclusiveContent {
-		forRepository {
-			maven("https://maven.resourcefulbees.com/repository/maven-public/") {
-				name = "ResourcefulBees"
-			}
-		}
-		filter {
-			includeGroupAndSubgroups("com.teamresourceful")
-			includeGroupAndSubgroups("earth.terrarium")
-		}
-	}
-
 	maven("https://oss.sonatype.org/content/repositories/snapshots") {
 		name = "Sonatype Snapshots"
 		content {

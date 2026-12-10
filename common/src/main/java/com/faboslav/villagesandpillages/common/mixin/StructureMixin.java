@@ -6,7 +6,6 @@ import com.faboslav.villagesandpillages.common.world.checks.StructureFlatnessChe
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -30,6 +29,12 @@ import java.util.function.Predicate;
 import net.minecraft.world.level.biome.Climate;
 //?}
 
+//? if >= 26.4 {
+import net.minecraft.core.HolderGetter;
+//?} else {
+/*import net.minecraft.core.RegistryAccess;
+*///?}
+
 @Mixin(Structure.class)
 public class StructureMixin
 {
@@ -41,7 +46,11 @@ public class StructureMixin
 		Holder<Structure> structure,
 		ResourceKey<Level> level,
 		//?}
-		RegistryAccess registryAccess,
+		//? if >= 26.4 {
+		HolderGetter.Provider registryAccess,
+		//?} else {
+		/*RegistryAccess registryAccess,
+		*///?}
 		ChunkGenerator chunkGenerator,
 		BiomeSource biomeSource,
 		//? if >= 26.3 {
@@ -51,14 +60,18 @@ public class StructureMixin
 		StructureTemplateManager structureTemplateManager,
 		long seed,
 		ChunkPos chunkPos,
-		int references,
+		//? if < 26.4 {
+		/*int references,
+		*///?}
 		LevelHeightAccessor heightAccessor,
 		Predicate<Holder<Biome>> validBiome,
 		Operation<StructureStart> original
 	) {
-		//? if >= 26.3 {
-		var structureStart = original.call(structure, level, registryAccess, chunkGenerator, biomeSource, climateSampler, randomState, structureTemplateManager, seed, chunkPos, references, heightAccessor, validBiome);
-		//?} else if >= 1.21.4 {
+		//? if >= 26.4 {
+		var structureStart = original.call(structure, level, registryAccess, chunkGenerator, biomeSource, climateSampler, randomState, structureTemplateManager, seed, chunkPos, heightAccessor, validBiome);
+		//?} else if >= 26.3 {
+		/*var structureStart = original.call(structure, level, registryAccess, chunkGenerator, biomeSource, climateSampler, randomState, structureTemplateManager, seed, chunkPos, references, heightAccessor, validBiome);
+		*///?} else if >= 1.21.4 {
 		/*var structureStart = original.call(structure, level, registryAccess, chunkGenerator, biomeSource, randomState, structureTemplateManager, seed, chunkPos, references, heightAccessor, validBiome);
 		*///?} else {
 		/*var structureStart = original.call(registryAccess, chunkGenerator, biomeSource, randomState, structureTemplateManager, seed, chunkPos, references, heightAccessor, validBiome);
@@ -69,7 +82,11 @@ public class StructureMixin
 		/*var structureId = registryAccess.registryOrThrow(Registries.STRUCTURE).getResourceKey((Structure) (Object) this).map(ResourceKey::location).orElse(null);
 		*///?}
 
-		if (structureStart == StructureStart.INVALID_START || !structureStart.isValid() || structureId == null || !structureId.toString().equals("villagesandpillages:village_witch")) {
+		//? if >= 26.4 {
+		if (structureStart == null || structureId == null || !structureId.toString().equals("villagesandpillages:village_witch")) {
+		//?} else {
+		/*if (structureStart == StructureStart.INVALID_START || !structureStart.isValid() || structureId == null || !structureId.toString().equals("villagesandpillages:village_witch")) {
+		*///?}
 			return structureStart;
 		}
 
@@ -78,13 +95,21 @@ public class StructureMixin
 		boolean biomeCheckResult = StructureBiomeCheck.checkBiomes(structureCheckData, biomeSource, randomState);
 
 		if (!biomeCheckResult) {
-			return StructureStart.INVALID_START;
+			//? if >= 26.4 {
+			return null;
+			//?} else {
+			/*return StructureStart.INVALID_START;
+			*///?}
 		}
 
 		boolean flatnessCheckResult = StructureFlatnessCheck.checkFlatness(structureCheckData, chunkGenerator, heightAccessor, randomState);
 
 		if (!flatnessCheckResult) {
-			return StructureStart.INVALID_START;
+			//? if >= 26.4 {
+			return null;
+			//?} else {
+			/*return StructureStart.INVALID_START;
+			*///?}
 		}
 
 		return structureStart;
