@@ -1,5 +1,6 @@
 package com.faboslav.villagesandpillages.common.mixin;
 
+import com.faboslav.villagesandpillages.common.world.processor.WaterlogProcessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -11,15 +12,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-//? if < 26.2 {
-/*import com.faboslav.villagesandpillages.common.init.VillagesAndPillagesProcessorTypes;
-import com.faboslav.villagesandpillages.common.mixin.accessor.StructureProcessorAccessor;
-*///?}
-
-//? if >= 26.2 {
-import com.faboslav.villagesandpillages.common.world.processor.WaterlogProcessor;
-//?}
 
 //? if >= 1.21.1 {
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
@@ -49,11 +41,7 @@ public class StructureTemplateMixin
 		if (
 			structurePlaceSettings.getProcessors()
 				.stream()
-				//? if >= 26.2 {
-				.anyMatch(processor -> processor.codec() == WaterlogProcessor.CODEC)
-				//?} else {
-				/*.anyMatch(processor -> ((StructureProcessorAccessor) processor).callGetType() == VillagesAndPillagesProcessorTypes.WATERLOG_PROCESSOR)
-				*///?}
+				.anyMatch(processor -> processor instanceof WaterlogProcessor)
 		) {
 			//? if >= 1.21.1 {
 			structurePlaceSettings.setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);

@@ -1,3 +1,7 @@
+## 2.0.1
+
+- Fixed incompatibility with Settlement Roads
+
 ## 2.0.0
 
 - Ported to 26.4

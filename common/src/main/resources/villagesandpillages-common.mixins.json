@@ -12,7 +12,6 @@
 		"ChunkGeneratorMixin",
 		"StructureMixin",
 		"StructureTemplateMixin",
-		"TreeFeatureMixin",
-		"accessor.StructureProcessorAccessor"
+		"TreeFeatureMixin"
 	]
 }
